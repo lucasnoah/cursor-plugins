@@ -57,6 +57,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Verification**
 
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
+- **Label Verified and Inferred.** Reporting facts to a human or another agent. Mark each claim as checked this session or inferred, and never pass on an unchecked claim as fact.
+- **Unknown Is Not Absent.** Code that reads, lists, samples, or defaults anything. A failed or partial read is its own outcome and never looks like an empty one, and an empty input never means "everything".
+- **Design for Rollback and Mixed Versions.** A change to anything stored or shared between components. Say what the previous version does with it, and make old and new safe side by side in either order.
 - **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
 - **Test Behavior, Not Implementation.** Writing, changing, or keeping a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.

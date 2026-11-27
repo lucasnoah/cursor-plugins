@@ -222,10 +222,10 @@ pstack also ships [Comment Sicko](./agents/comment-sicko.md), a read-only commen
 
 ## principles
 
-twenty-four short skills, one principle each. `poteto-mode` indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.
+twenty-seven short skills, one principle each. `poteto-mode` indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.
 
 <details>
-<summary>all twenty-four principles</summary>
+<summary>all twenty-seven principles</summary>
 
 | principle | group | rule |
 |---|---|---|
@@ -246,6 +246,9 @@ twenty-four short skills, one principle each. `poteto-mode` indexes them inline 
 | [migrate-callers-then-delete-legacy-apis](./skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | architecture | Migrate callers and delete the old API in the same wave instead of preserving compatibility layers. |
 | [separate-before-serializing-shared-state](./skills/principle-separate-before-serializing-shared-state/SKILL.md) | architecture | Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant. |
 | [prove-it-works](./skills/principle-prove-it-works/SKILL.md) | verification | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'. |
+| [label-verified-and-inferred](./skills/principle-label-verified-and-inferred/SKILL.md) | verification | Apply when reporting facts to a human or another agent: a status, a number, a time, a claim about code or data. Mark each claim as verified (you checked the real thing this session) or inferred, and never pass on an unchecked claim as fact. |
+| [unknown-is-not-absent](./skills/principle-unknown-is-not-absent/SKILL.md) | verification | Apply when code reads, lists, samples, or defaults anything: a query, a file, a remote call, an optional input. A read has three outcomes (present, absent, not known), and a failed or partial read must never look like an empty one. |
+| [design-for-rollback-and-mixed-versions](./skills/principle-design-for-rollback-and-mixed-versions/SKILL.md) | verification | Apply when a change touches anything stored or shared between components: a record, a setting, a wire format, a route. Ask what the previous version does with it, and what happens when old and new run side by side in either order. |
 | [fix-root-causes](./skills/principle-fix-root-causes/SKILL.md) | verification | Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate. |
 | [sequence-verifiable-units](./skills/principle-sequence-verifiable-units/SKILL.md) | verification | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer. |
 | [test-behavior-not-implementation](./skills/principle-test-behavior-not-implementation/SKILL.md) | verification | Apply when you write, change, or keep a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change. |
